@@ -1,0 +1,63 @@
+name: Build NXPort experimental IPA
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: Absenti/iBuilder
+          ref: v0.2.1
+          path: upstream
+          persist-credentials: false
+      - name: Apply NXPort overlay and test link handling
+        run: |
+          set -euo pipefail
+          test "$(git -C upstream rev-parse --short=7 HEAD)" = a13950a
+          python3 apply_overlay.py upstream
+          swiftc overlay/NXPortURL.swift tests/main.swift -o /tmp/nxport-url-test
+          /tmp/nxport-url-test
+      - name: Configure Xcode
+        run: |
+          xc="$(find /Applications -maxdepth 1 -name 'Xcode_*.app' | grep -vi beta | sort -V | tail -1)"
+          [ -n "$xc" ] && sudo xcode-select -s "$xc/Contents/Developer"
+          xcodebuild -version
+          brew install xcodegen ldid
+          rustup toolchain install 1.100.0 --profile minimal --target aarch64-apple-ios --no-self-update
+          rustup default 1.100.0
+      - name: Build using upstream pinned dependencies
+        working-directory: upstream
+        run: |
+          set -euo pipefail
+          scripts/fetch-deps.sh device --app-only
+          scripts/fetch-engine-inputs.sh
+          export IBUILDER_ENGINE_NEXT_DM="$PWD/target/engine-inputs/engine"
+          scripts/package-ipa.sh device
+      - name: Verify and collect IPA
+        working-directory: upstream
+        run: |
+          set -euo pipefail
+          src="$(find dist -maxdepth 1 -name 'iBuilderNX-[0-9]*.ipa' | sort | tail -1)"
+          test -n "$src"
+          scripts/verify-ipa.sh "$src" device
+          mkdir -p "$RUNNER_TEMP/nxport-verify" ../output
+          unzip -q "$src" -d "$RUNNER_TEMP/nxport-verify"
+          scripts/check-no-spawn.sh "$RUNNER_TEMP/nxport-verify"/Payload/*.app
+          cp "$src" ../output/NXPort-0.1-experimental.ipa
+          cp LICENSE ../output/UPSTREAM-LICENSE.txt
+          cp NOTICE.md ../output/UPSTREAM-NOTICE.md
+          cd ../output
+          shasum -a 256 NXPort-0.1-experimental.ipa > NXPort-0.1-experimental.ipa.sha256
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: NXPort-0.1-experimental
+          path: output/
+          retention-days: 7
+          if-no-files-found: error
