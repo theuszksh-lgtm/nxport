@@ -1,0 +1,22 @@
+{
+  "id": "0100152000022000",
+  "name": "Mario Kart 8 Deluxe",
+  "engine": "Mush8",
+  "upstream": "https://github.com/c22dev/mush8",
+  "revision": "89dc8043aec20bd9fc5f58964787ab5b4f26c31b",
+  "license": "GPL-3.0",
+  "device": "iPhone 15 / A16",
+  "minimumIOS": "26.0",
+  "updates": [
+    "4.0.1",
+    "3.0.5"
+  ],
+  "texturePreparation": "ASTC via upstream --romfs",
+  "bundleIdentifier": "dev.nxport.mk8",
+  "status": "local build adapter; untested",
+  "performanceTargets": {
+    "fps": 60,
+    "resolution": "540p–720p",
+    "implemented": false
+  }
+}
