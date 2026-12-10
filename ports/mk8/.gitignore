@@ -1,0 +1,9 @@
+*.nsp
+*.xci
+*.ipa
+*.keys
+Firmware/
+prepared/
+work/
+build/
+engine/
