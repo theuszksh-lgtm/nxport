@@ -1,13 +1,31 @@
 # NXPort
-Faça ports nativos de jogos de switch diretamente para o seu iPhone!
 
-## Alpha 0.1 — experimental
-Overlay para iBuilderNX v0.2.1. Prioridade: iPhone 15/A16. A central de IPAs fica no topo da aba Ajustes. Importa IPAs locais, compartilha com assinadores, abre links HTTPS no SideStore e mostra GPU, RAM e versão do iOS.
-O motor e bundle ID upstream permanecem intactos; faça backup antes de instalar sobre iBuilderNX. Não há assinador próprio nem compatibilidade comprovada com MK1/Switch 2.
+## O que é
 
-## Build
-Actions → Build NXPort experimental IPA → Run workflow. O runner macOS usa dependências upstream. Baixe o artefato NXPort-0.1-experimental, assine e instale via SideStore. Nenhuma credencial é coletada pelo painel. O IPA ainda não foi compilado ou testado em aparelho.
+Projeto experimental de desenvolvimento individual para estudar a execução e adaptação de software de Nintendo Switch no iOS, com prioridade para iPhone 15 (A16). A versão Alpha 0.1 é um overlay para iBuilderNX v0.2.1, não um conversor nativo de jogos funcional.
 
-Base e licença: https://github.com/Absenti/iBuilder/tree/v0.2.1
-Documentação: https://docs.sidestore.io/
-Use exclusivamente arquivos autorizados. Nenhum jogo, firmware, certificado ou chave incluído.
+## Objetivo
+
+Investigar a viabilidade técnica de ports para iOS e simplificar o fluxo de gerenciamento e instalação de IPAs autorizados.
+
+## Escopo da Alpha 0.1
+
+- Central de IPAs na aba Ajustes, importação local e compartilhamento com assinadores externos.
+- Abertura de links HTTPS no SideStore.
+- Exibição de GPU, RAM e versão do iOS.
+- Motor e bundle ID upstream preservados; faça backup antes de instalar sobre iBuilderNX.
+
+## Build experimental
+
+No GitHub Actions, selecione **Build NXPort experimental IPA** e execute o workflow. O runner macOS usa dependências upstream. Caso a compilação seja bem-sucedida, baixe o artefato NXPort-0.1-experimental e assine e instale via SideStore.
+
+## Limitações
+
+O IPA ainda não foi comprovadamente compilado ou testado em aparelho. Não há assinador próprio, conversão nativa comprovada ou compatibilidade demonstrada com Mortal Kombat 1 ou Switch 2. Nenhuma credencial é coletada pelo painel.
+
+## Base e uso responsável
+
+- Base e licença upstream: https://github.com/Absenti/iBuilder/tree/v0.2.1
+- Documentação SideStore: https://docs.sidestore.io/
+
+Utilize exclusivamente arquivos autorizados. Nenhum jogo, firmware, certificado ou chave é incluído.
